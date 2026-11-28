@@ -9,6 +9,7 @@ __pycache__/
 **/.pio/
 
 firmware/
+!native-firmware/x4pro-terminal/firmware/
 native-firmware/ap-smoke/
 native-firmware/xteink-tamagotchi/
 

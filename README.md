@@ -1,5 +1,7 @@
 # XTeInk Terminal
 
+> **Have an Xteink X4 Pro?** It uses a different chip and screen wiring from the X4, so it needs its own firmware. See [`native-firmware/x4pro-terminal`](native-firmware/x4pro-terminal/README.md). That version also has a browser typing page: open the reader's address and type.
+
 Custom firmware and a tmux bridge for using an XTeInk X4 as a small Wi-Fi e-ink terminal display.
 
 The basic shape:
