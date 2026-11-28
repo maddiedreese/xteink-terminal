@@ -4,7 +4,7 @@ A port of the XTeInk Terminal firmware to the **Xteink X4 Pro**.
 
 The X4 Pro is a different device from the original X4. It uses an ESP32-S3 instead of an ESP32-C3, its display pins are different, and its screen controller depends on the production batch (SSD1677, UC8179 or UC8279). The original firmware can't drive it. This port does its display bring-up through the [FreeInk SDK](https://github.com/Free-Ink/freeink-sdk), the same hardware layer CrossPoint uses on the X4 Pro. The SDK has the confirmed pinout and picks the right screen driver when the reader boots.
 
-> **Status: untested on hardware.** It hasn't been compiled or run on a real X4 Pro yet. Back up your current firmware first (step 2) so you can always go back.
+> **Status: experimental.** It hasn't been fully tested on a real X4 Pro yet. Back up your current firmware first (step 2) so you can always go back.
 
 ## What it does
 
@@ -22,8 +22,12 @@ On the reader itself:
 
 ### 1. Install the tools and get the code
 
+PlatformIO needs Python 3.10–3.14. Homebrew's `platformio` package runs on Python 3.15, which the ESP32 build platform rejects, so install it in a Python 3.13 virtual environment instead:
+
 ```sh
-brew install platformio esptool
+brew install esptool python@3.13
+python3.13 -m venv ~/.pio-venv && ~/.pio-venv/bin/pip install platformio
+alias pio=~/.pio-venv/bin/pio
 git clone --recursive https://github.com/harshilshahxyz/xteink-terminal.git
 cd xteink-terminal/native-firmware/x4pro-terminal/firmware
 ```
